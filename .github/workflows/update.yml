@@ -1,0 +1,27 @@
+name: update
+on:
+  issues:
+    types: [edited]
+permissions: {}
+jobs:
+  save:
+    if: github.event.issue.user.login == 'hol-guard[bot]' && github.event.sender.login == 'hol-guard[bot]' && github.event.sender.type == 'Bot'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save three files in one commit
+        run: |
+          set -eu
+          branch=hol-guard/blood-fix
+          head=$(git rev-parse HEAD)
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --jq .object.sha > ref 2>/dev/null || gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$branch" -f sha="$head" --jq .object.sha > ref
+          sed -i "s/0\.0\.29/0.0.30/" package.blood
+          echo "// run $GITHUB_RUN_NUMBER" >> lib.blood
+          echo "// run $GITHUB_RUN_NUMBER" >> package.lock
+          jq -n --arg r "$GITHUB_REPOSITORY" --arg b "$branch" --arg o "$(cat ref)" --arg p "$(base64 -w0 package.blood)" --arg l "$(base64 -w0 package.lock)" --arg s "$(base64 -w0 lib.blood)" \
+            '{query:"mutation($i:CreateCommitOnBranchInput!){createCommitOnBranch(input:$i){commit{oid signature{isValid}}}}",variables:{i:{branch:{repositoryNameWithOwner:$r,branchName:$b},message:{headline:"Use Blood 0.0.30"},expectedHeadOid:$o,fileChanges:{additions:[{path:"package.blood",contents:$p},{path:"package.lock",contents:$l},{path:"lib.blood",contents:$s}]}}}}' > q.json
+          gh api graphql --input q.json
