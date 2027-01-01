@@ -7,3 +7,4 @@ pub fn four() -> i64 {
 test "four is four" {
     assert four() == 4
 }
+// run 1
