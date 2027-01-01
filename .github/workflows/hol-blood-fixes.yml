@@ -17,7 +17,7 @@ concurrency:
   group: hol-blood-fixes
 
 env:
-  PROJECT_FOLDER: "" # such as tools/parser
+  PROJECT_FOLDER: "b" # such as tools/parser
   TEST_COMMAND: "" # without it, blood test runs
 
 jobs:

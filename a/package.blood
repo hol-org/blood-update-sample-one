@@ -1,6 +1,5 @@
 Package {
-    name: "s27"
+    name: "nba"
     version: "0.1.0"
-    toolchain: "0.0.30"
     deps: []
 }
