@@ -18,7 +18,7 @@ concurrency:
 
 env:
   PROJECT_FOLDER: "" # such as tools/parser
-  TEST_COMMAND: "" # without it, blood test runs
+  TEST_COMMAND: "" # one program and its words, such as make test; without it, blood test runs
 
 jobs:
   plan:
