@@ -17,7 +17,7 @@ concurrency:
   group: hol-blood-fixes
 
 env:
-  PROJECT_FOLDER: "b" # such as tools/parser
+  PROJECT_FOLDER: "" # such as tools/parser
   TEST_COMMAND: "" # without it, blood test runs
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
       reason: ${{ steps.fix.outputs.reason }}
     steps:
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@ce98b332c0e1f796a23e85c09c5e73aea33d0e2c
+        uses: hol-org/blood-update-sample-two/fixes@c38437cae9f3b49f0e423089cc35d62f2a6bc225
         with:
           part: plan
           plan: ${{ inputs.plan }}
@@ -58,7 +58,7 @@ jobs:
         with:
           persist-credentials: false
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@ce98b332c0e1f796a23e85c09c5e73aea33d0e2c
+        uses: hol-org/blood-update-sample-two/fixes@c38437cae9f3b49f0e423089cc35d62f2a6bc225
         with:
           part: change
           plan: ${{ needs.plan.outputs.plan }}
@@ -83,7 +83,7 @@ jobs:
         with:
           persist-credentials: false
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@ce98b332c0e1f796a23e85c09c5e73aea33d0e2c
+        uses: hol-org/blood-update-sample-two/fixes@c38437cae9f3b49f0e423089cc35d62f2a6bc225
         with:
           part: save
           plan: ${{ needs.plan.outputs.plan }}
@@ -107,7 +107,7 @@ jobs:
         with:
           persist-credentials: false
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@ce98b332c0e1f796a23e85c09c5e73aea33d0e2c
+        uses: hol-org/blood-update-sample-two/fixes@c38437cae9f3b49f0e423089cc35d62f2a6bc225
         with:
           part: try
           folder: ${{ env.PROJECT_FOLDER }}
@@ -121,7 +121,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: hol-org/blood-update-sample-two/fixes@ce98b332c0e1f796a23e85c09c5e73aea33d0e2c
+      - uses: hol-org/blood-update-sample-two/fixes@c38437cae9f3b49f0e423089cc35d62f2a6bc225
         with:
           part: report
           plan: ${{ needs.plan.outputs.plan }}

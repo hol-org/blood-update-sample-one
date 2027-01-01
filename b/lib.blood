@@ -1,3 +1,0 @@
-namespace nbb
-
-pub fn two() -> u32 { nba.one() }

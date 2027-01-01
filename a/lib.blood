@@ -1,3 +1,0 @@
-namespace nba
-
-pub fn one() -> u32 { 1 }

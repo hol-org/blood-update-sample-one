@@ -1,4 +1,0 @@
-Workspace {
-    members: ["a", "b"]
-    toolchain: "0.0.30"
-}

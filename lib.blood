@@ -1,0 +1,8 @@
+namespace sexp
+
+@export("sexp_one")
+pub fn one(a: u32) -> u32 { a + 1 }
+
+pub fn two() -> u32 { one(1) + one(2) }
+
+test "sum" { assert two() == 5 }
