@@ -36,7 +36,7 @@ jobs:
       reason: ${{ steps.fix.outputs.reason }}
     steps:
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@
+        uses: hol-org/blood-update-sample-two/fixes@19c5304e0cefd1a3687e53f57a3a1fe1f650eb70
         with:
           part: plan
           plan: ${{ inputs.plan }}
@@ -58,7 +58,7 @@ jobs:
         with:
           persist-credentials: false
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@
+        uses: hol-org/blood-update-sample-two/fixes@19c5304e0cefd1a3687e53f57a3a1fe1f650eb70
         with:
           part: change
           plan: ${{ needs.plan.outputs.plan }}
@@ -83,7 +83,7 @@ jobs:
         with:
           persist-credentials: false
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@
+        uses: hol-org/blood-update-sample-two/fixes@19c5304e0cefd1a3687e53f57a3a1fe1f650eb70
         with:
           part: save
           plan: ${{ needs.plan.outputs.plan }}
@@ -107,7 +107,7 @@ jobs:
         with:
           persist-credentials: false
       - id: fix
-        uses: hol-org/blood-update-sample-two/fixes@
+        uses: hol-org/blood-update-sample-two/fixes@19c5304e0cefd1a3687e53f57a3a1fe1f650eb70
         with:
           part: try
           folder: ${{ env.PROJECT_FOLDER }}
@@ -121,7 +121,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: hol-org/blood-update-sample-two/fixes@
+      - uses: hol-org/blood-update-sample-two/fixes@19c5304e0cefd1a3687e53f57a3a1fe1f650eb70
         with:
           part: report
           plan: ${{ needs.plan.outputs.plan }}
