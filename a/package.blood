@@ -1,6 +1,5 @@
 Package {
-    name: "s1"
+    name: "s5a"
     version: "0.1.0"
-    toolchain: "0.0.28"
     deps: [Dep { name: "blood_sample_middle", source: .Git { url: "https://github.com/hol-org/blood-sample-middle.git", tag: "v0.1.1" } }]
 }

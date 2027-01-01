@@ -1,4 +1,4 @@
-namespace s1
+namespace s5a
 
 pub fn four() -> i64 { blood_sample_middle.twice() + blood_sample_middle.twice() }
 
