@@ -1,3 +1,5 @@
-namespace s10
+namespace s13
 
-test "nothing" { assert uint.U256.zero() == uint.U256.ZERO }
+pub fn four() -> i64 { blood_sample_middle.twice() + blood_sample_middle.twice() }
+
+test "four is four" { assert four() == 4 }
