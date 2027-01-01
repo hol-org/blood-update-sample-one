@@ -1,5 +1,8 @@
-namespace s1
+namespace sexp
 
-pub fn four() -> i64 { blood_sample_middle.twice() + blood_sample_middle.twice() }
+@export("sexp_one")
+pub fn one(a: u32) -> u32 { a + 1 }
 
-test "four is four" { assert four() == 4 }
+pub fn two() -> u32 { one(1) + one(2) }
+
+test "sum" { assert two() == 5 }
