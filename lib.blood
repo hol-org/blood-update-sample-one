@@ -1,0 +1,7 @@
+namespace s9
+
+test "a word is found" {
+    let set = trie.RadixSet.new()
+    trie.RadixSet.insert_str(mut set, "word")
+    assert trie.RadixSet.contains_str(set, "word")
+}
