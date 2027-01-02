@@ -3,3 +3,4 @@ namespace s1
 pub fn four() -> i64 { blood_sample_middle.twice() + blood_sample_middle.twice() }
 
 test "four is four" { assert four() == 4 }
+// sample
